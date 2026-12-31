@@ -1,0 +1,28 @@
+#!/bin/sh
+# Moves an issue's card to "In review" when its Noodle order completes.
+# Never sets "Done": AGENTS.md reserves that for work promoted to production.
+set -eu
+. "$(dirname "$0")/board.sh"
+
+issue=${1:-}
+# Orders without a backlog issue (e.g. "meditate-1") have no card to move.
+require_issue_number "$issue" || exit 0
+
+card=$(board_items | jq -c --argjson n "$issue" \
+  '[.items[] | select(.content.type == "Issue" and .content.number == $n)][0] // empty')
+[ -n "$card" ] || { echo "issue #$issue is not on the board" >&2; exit 1; }
+
+case "$(printf '%s' "$card" | jq -r .status)" in
+  Done | "In review") exit 0 ;;
+esac
+
+project_id=$(gh project view "$BOARD_NUMBER" --owner "$OWNER" --format json --jq .id)
+status_field=$(gh project field-list "$BOARD_NUMBER" --owner "$OWNER" --format json \
+  --jq '.fields[] | select(.name == "Status")')
+
+gh project item-edit \
+  --id "$(printf '%s' "$card" | jq -r .id)" \
+  --project-id "$project_id" \
+  --field-id "$(printf '%s' "$status_field" | jq -r .id)" \
+  --single-select-option-id "$(printf '%s' "$status_field" | jq -er '.options[] | select(.name == "In review").id')" \
+  >/dev/null

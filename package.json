@@ -88,7 +88,11 @@
         "statements": 80
       }
     },
+    "modulePathIgnorePatterns": [
+      "<rootDir>/.worktrees/"
+    ],
     "testPathIgnorePatterns": [
+      "<rootDir>/.worktrees/",
       "/node_modules/",
       "/demo-video/",
       "\\.smoke\\.test\\.ts$"
