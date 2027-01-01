@@ -17,6 +17,7 @@ Tangent (repo: `wikiweb`). Keep this list current; add new links here, not in ch
 | DNS | Cloudflare, DNS-only CNAMEs to Vercel |
 | Spec | `SPEC.md` (source of truth for product decisions) |
 | Design system | `DESIGN.md` |
+| Agent workflow (Noodle) | `docs/agent-workflow.md` |
 
 ## Backlog — what to work on next
 
