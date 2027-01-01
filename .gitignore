@@ -51,3 +51,7 @@ public/sql-wasm.wasm
 
 # Lighthouse CI output (lhci collect / assert / upload)
 .lighthouseci/
+
+# Noodle runtime state and agent worktrees
+.noodle/
+.worktrees/

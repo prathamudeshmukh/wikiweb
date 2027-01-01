@@ -1,0 +1,4 @@
+#!/bin/sh
+# Noodle requires this script but doesn't call it yet. Issues are written by hand on GitHub.
+echo "not supported: create and edit issues on GitHub" >&2
+exit 1

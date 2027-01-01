@@ -1,0 +1,27 @@
+#!/bin/sh
+# Prints the board's "Ready" and "In progress" issues as NDJSON for Noodle.
+# The repo is public, so only issues the owner wrote are offered to agents.
+set -eu
+. "$(dirname "$0")/board.sh"
+
+issues=$(gh issue list --repo "$REPO" --state open --author "$OWNER" --limit "$BOARD_ITEM_LIMIT" \
+  --json number,title,body,labels,url)
+board=$(board_items)
+
+printf '%s\n%s\n' "$issues" "$board" | jq -cs '
+  .[0] as $issues
+  | (.[1].items
+      | map(select(.content.type == "Issue") | {key: (.content.number | tostring), value: .})
+      | from_entries) as $cards
+  | $issues[]
+  | ($cards[.number | tostring]) as $card
+  | select($card.status == "Ready" or $card.status == "In progress")
+  | {
+      id: (.number | tostring),
+      title,
+      status: (if $card.status == "In progress" then "in_progress" else "open" end),
+      priority: $card.priority,
+      tags: [.labels[].name],
+      url,
+      body
+    }'
