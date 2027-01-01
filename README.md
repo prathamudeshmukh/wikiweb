@@ -46,6 +46,7 @@ Tests, lint, typecheck and the Lighthouse gate are covered in [CONTRIBUTING.md](
 
 - [SPEC.md](SPEC.md): what the app does and why. It's the source of truth for product decisions.
 - [DESIGN.md](DESIGN.md): the visual design system.
+- [docs/agent-workflow.md](docs/agent-workflow.md): building features with coding agents.
 
 ## License
 
